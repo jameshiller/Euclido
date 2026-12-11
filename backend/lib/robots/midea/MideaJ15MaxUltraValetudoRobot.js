@@ -47,6 +47,7 @@ class MideaJ15MaxUltraValetudoRobot extends MideaModernValetudoRobot {
             capabilities.MideaCarpetModeControlCapabilityV3,
             capabilities.MideaMapSegmentMaterialControlCapability,
             capabilities.MideaEmergencyLightControlCapability,
+            capabilities.MideaMapSegmentCleaningSettingsCapability,
             capabilities.MideaMapAnnotationsCapability,
             capabilities.MideaCleanRouteControlCapability,
             capabilities.MideaMopDockMopDryingTimeControlCapability,
