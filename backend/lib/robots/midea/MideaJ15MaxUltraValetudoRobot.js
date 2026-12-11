@@ -21,6 +21,7 @@ class MideaJ15MaxUltraValetudoRobot extends MideaModernValetudoRobot {
                 options,
                 {
                     waterGrades: MideaJ15MaxUltraValetudoRobot.HIGH_RESOLUTION_WATER_GRADES,
+                    mapSegmentationCapability: capabilities.MideaCustomOrderMapSegmentationCapability,
                     operationModes: MideaModernValetudoRobot.EXTENDED_OPERATION_MODES,
                 }
             )
