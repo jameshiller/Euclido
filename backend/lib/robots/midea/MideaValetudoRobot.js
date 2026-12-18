@@ -9,6 +9,7 @@ const dtos = require("../../msmart/dtos");
 const DummyCloudTLSManager = require("../../utils/DummyCloudTLSManager");
 const entities = require("../../entities");
 const Logger = require("../../Logger");
+const MideaLogHousekeeping = require("./MideaLogHousekeeping");
 const MideaMapHacksProvider = require("./MideaMapHacksProvider");
 const MideaMapParser = require("./MideaMapParser");
 const MideaPersistentStore = require("./MideaPersistentStore");
@@ -161,6 +162,11 @@ class MideaValetudoRobot extends ValetudoRobot {
             this.mapUpdateDebounceTimeout = null;
         }
 
+        if (this.logHousekeeping) {
+            this.logHousekeeping.stop();
+            this.logHousekeeping = undefined;
+        }
+
         if (this.dummycloud) {
             await this.dummycloud.shutdown();
         }
@@ -180,6 +186,9 @@ class MideaValetudoRobot extends ValetudoRobot {
             }
 
             Logger.info(`Firmware Version: ${this.getFirmwareVersion() ?? "unknown"}`);
+
+            this.logHousekeeping = new MideaLogHousekeeping();
+            this.logHousekeeping.start();
         }
     }
 
